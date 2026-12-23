@@ -137,6 +137,8 @@ h2 { margin: 12px 0 0; max-width: 14ch; font: 750 clamp(2rem, 3.6vw, 3.4rem)/1 v
   .readout { left: 16px; right: 16px; bottom: 10px; }
   .step { min-height: 70dvh; padding: 48px 16px; }
   .hero { min-height: 48dvh; padding-top: 32px; }
+  /* the pinned map covers the top 44dvh: jumps land with the centred text in the space below it */
+  #projects { scroll-margin-top: 32dvh; }
   .hint { margin-top: 32px; }
   .contact { padding: 72px 16px; }
 }
