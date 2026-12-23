@@ -63,6 +63,8 @@
     var links = Array.from(svg.querySelectorAll(".link"));
     var chapters = Array.from(document.querySelectorAll(".chapter"));
     var count = document.querySelector(".count b");
+    var label = document.querySelector(".readout span");
+    var idle = label.textContent;
 
     // seeded random so the scatter looks the same on every visit
     var seed = 7;
@@ -104,7 +106,7 @@
     }
     function queue() { if (!queued) { queued = true; requestAnimationFrame(render); } }
 
-    // hover a piece to light it and its direct neighbours
+    // hover a piece to light it and its direct neighbours, and describe it bottom left
     var adj = {};
     links.forEach(function (l) {
       (adj[l.dataset.a] = adj[l.dataset.a] || []).push(l.dataset.b);
@@ -114,11 +116,13 @@
       n.addEventListener("pointerenter", function () {
         var id = n.dataset.id, near = adj[id] || [];
         svg.classList.add("focus");
+        label.textContent = n.dataset.info;
         nodes.forEach(function (m) { m.classList.toggle("lit", m === n || near.indexOf(m.dataset.id) > -1); });
         links.forEach(function (l) { l.classList.toggle("lit", l.dataset.a === id || l.dataset.b === id); });
       });
       n.addEventListener("pointerleave", function () {
         svg.classList.remove("focus");
+        label.textContent = idle;
         nodes.concat(links).forEach(function (m) { m.classList.remove("lit"); });
       });
     });
