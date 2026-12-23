@@ -62,7 +62,7 @@ a { color: inherit; }
 .map { width: 100%; height: 100%; overflow: visible; }
 .map text { font: 13px var(--mono); fill: var(--ink); }
 .map text.end { text-anchor: end; }
-.node { transform-box: fill-box; transform-origin: center; cursor: default; transition: opacity .25s; }
+.node { transform-box: fill-box; transform-origin: center; cursor: default; transition: opacity .25s; pointer-events: bounding-box; }
 .map a.node { cursor: pointer; }
 .topic rect { fill: var(--bg); stroke: var(--ink); stroke-width: 1.2; }
 .core rect { fill: var(--accent); stroke: var(--accent); }
@@ -82,7 +82,8 @@ a { color: inherit; }
 .map .link.lit { stroke: var(--accent); stroke-width: 1.5; }
 .map a.node:hover text { text-decoration: underline; }
 
-.readout { position: absolute; left: 24px; right: 24px; bottom: 84px; margin: 0; display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.readout { position: absolute; left: 24px; right: 24px; bottom: 84px; margin: 0; display: flex; justify-content: space-between; align-items: end; gap: 16px; font-size: 11px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.count { white-space: nowrap; }
 .count b { color: var(--accent); font-weight: 700; }
 
 @keyframes ping {
@@ -130,13 +131,15 @@ h2 { margin: 12px 0 0; max-width: 14ch; font: 750 clamp(2rem, 3.6vw, 3.4rem)/1 v
 @media (max-width: 900px) {
   .bar { gap: 14px; padding: 12px 16px; }
   .story { display: block; }
-  .stage { top: 0; height: 52dvh; z-index: 2; border-bottom: 1px solid var(--line); background-color: var(--bg); }
+  .stage { top: 0; height: 44dvh; z-index: 2; border-bottom: 1px solid var(--line); background-color: var(--bg); }
   .map text { font-size: 24px; }
   .thing text { display: none; }
   .core text { font-size: 28px; }
   .readout { left: 16px; right: 16px; bottom: 10px; }
   .step { min-height: 70dvh; padding: 48px 16px; }
   .hero { min-height: 48dvh; padding-top: 32px; }
+  /* the pinned map covers the top 44dvh: jumps land with the centred text in the space below it */
+  #projects { scroll-margin-top: 32dvh; }
   .hint { margin-top: 32px; }
   .contact { padding: 72px 16px; }
 }

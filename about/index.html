@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Cam Toan Do</title>
+  <meta name="description" content="Cam Toan Do is a cybersecurity analyst in Calgary, Alberta, working across Microsoft and AWS and moving toward AI security.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://camtoan.me/about/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- loads before paint so a saved light/dark choice never flashes -->
+  <script src="/script.js"></script>
+  <script src="/glass.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="mark" href="/">camtoan.me</a>
+    <div class="theme" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="system" aria-pressed="true">Auto</button>
+      <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+
+  <nav class="dock glass" aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+    <a href="/about/" aria-current="page">About</a>
+    <a href="https://github.com/camtoan-do">GitHub</a>
+    <a href="https://linktr.ee/camtoando" rel="noopener">Linktree</a>
+  </nav>
+
+  <main class="page prose">
+    <p class="num">About</p>
+    <h1>Hi, I'm Cam.</h1>
+    <p class="lede">Cybersecurity analyst in Calgary, Alberta, moving deeper into cloud and AI security.</p>
+
+    <h2>What I do now</h2>
+    <p>My day job is security across Microsoft and AWS: who can sign in (Entra), where sensitive data goes (Purview), what happens when a device or account looks wrong (Defender and CrowdStrike), and AWS security.</p>
+
+    <h2>Where I'm going</h2>
+    <p>Deeper into AWS, and into AI security. I learn by building things in a lab, breaking them, and writing down what happened. The write-ups go on this site.</p>
+
+    <h2>Certifications</h2>
+    <ul>
+      <li>AWS Solutions Architect Associate</li>
+      <li>CompTIA Security+</li>
+      <li>Microsoft Azure Administrator Associate</li>
+      <li>AWS AI Business Strategist, Early Adopter</li>
+    </ul>
+
+    <h2>The newsletter</h2>
+    <p>Every week: my perspective on what's happening in tech. Sometimes I write other stuff.</p>
+    <div class="ctas">
+      <a class="btn on" href="https://camtoando.substack.com/subscribe" rel="noopener">Get the newsletter</a>
+    </div>
+  </main>
+
+  <footer class="foot"><span class="spin" aria-hidden="true"></span>Built and maintained by Cam Toan Do</footer>
+</body>
+</html>

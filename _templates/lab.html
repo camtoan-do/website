@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TITLE — Cam Toan Do</title>
+  <meta name="description" content="ONE-SENTENCE SUMMARY">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://camtoan.me/blog/SLUG/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- loads before paint so a saved light/dark choice never flashes -->
+  <script src="/script.js"></script>
+  <script src="/glass.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="mark" href="/">camtoan.me</a>
+    <div class="theme" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="system" aria-pressed="true">Auto</button>
+      <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+
+  <nav class="dock glass" aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/camtoan-do">GitHub</a>
+    <a href="https://linktr.ee/camtoando" rel="noopener">Linktree</a>
+  </nav>
+
+  <main class="page prose">
+    <!--
+      Lab write-up template. GitHub Pages does not publish folders that start with "_".
+      To publish: 1. copy to blog/SLUG/index.html and fill in every CAPITALISED blank
+                  2. add it to LOCAL in .github/scripts/build-blog.mjs, then run: node .github/scripts/build-blog.mjs
+                  3. link it from the Projects list in index.html
+      Before publishing, remove account IDs, access keys, IP addresses, ARNs and anything from work, screenshots included.
+    -->
+    <a class="back" href="/blog/">&lsaquo; Blog</a>
+    <p class="num"><time datetime="YYYY-MM-DD">MONTH D, YYYY</time></p>
+    <h1>TITLE</h1>
+    <p class="lede">ONE-SENTENCE SUMMARY</p>
+
+    <h2>The goal</h2>
+    <p>WHAT I WANTED TO WORK, AND WHY IT MATTERS FOR SECURITY</p>
+
+    <h2>The setup</h2>
+    <p>AWS SERVICES USED AND HOW THEY CONNECT. LINK THE REPO.</p>
+
+    <h2>What I built</h2>
+    <p>THE STEPS THAT MATTERED</p>
+
+    <h2>What broke</h2>
+    <p>THE EXACT ERROR, WHAT I FIRST THOUGHT IT WAS, WHAT IT REALLY WAS</p>
+
+    <h2>The fix</h2>
+    <p>WHAT CHANGED AND HOW I PROVED IT WORKED</p>
+
+    <h2>Cost and cleanup</h2>
+    <p>WHAT IT COST, WHAT I DELETED AFTER</p>
+
+    <h2>What I'd do differently</h2>
+    <p>ONE OR TWO HONEST LESSONS</p>
+
+    <hr>
+
+    <p>I also write a weekly newsletter with my take on what's happening in tech. <a href="https://camtoando.substack.com/subscribe" rel="noopener">Get the newsletter</a>.</p>
+  </main>
+
+  <footer class="foot"><span class="spin" aria-hidden="true"></span>Built and maintained by Cam Toan Do</footer>
+</body>
+</html>
