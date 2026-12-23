@@ -58,7 +58,8 @@ const substack = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)]
   .filter((p) => !EXCLUDE.some((x) => p.title.toLowerCase().includes(x.toLowerCase())));
 if (!substack.length) throw new Error("The feed gave no usable posts; leaving the page as it is");
 
-const posts = [...LOCAL, ...substack].sort((a, b) => b.date - a.date);
+// Only the five latest; the page links to Substack for the rest.
+const posts = [...LOCAL, ...substack].sort((a, b) => b.date - a.date).slice(0, 5);
 const list = posts.map((p) => {
   const day = p.date.toISOString().slice(0, 10);
   const link = p.external
@@ -74,4 +75,4 @@ const afterStart = html.indexOf("-->", a) + 3;
 const next = `${html.slice(0, afterStart)}\n${list}\n      ${html.slice(b)}`;
 
 if (next === html) console.log(`No change: ${posts.length} posts already listed.`);
-else { writeFileSync(FILE, next); console.log(`Updated ${FILE}: ${posts.length} posts (${substack.length} from Substack).`); }
+else { writeFileSync(FILE, next); console.log(`Updated ${FILE}: ${posts.length} posts (${posts.filter((p) => p.external).length} from Substack).`); }
